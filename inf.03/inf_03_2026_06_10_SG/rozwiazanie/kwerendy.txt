@@ -1,0 +1,4 @@
+SELECT `imie`, `nazwisko` FROM `diagnosta` ORDER BY `nazwisko` DESC;
+SELECT DATE(`data`), COUNT(*) FROM `zlecenie` GROUP BY DATE(`data`);
+SELECT `z`.`data` FROM `zlecenie` z INNER JOIN `pacjent` p ON `z`.`idPacjenta` = `p`.`id` WHERE `p`.`nazwisko` = "Nowicki";
+SELECT `p`.`imie`, `p`.`nazwisko`, `p`.`pesel`, `z`.`data`, `w`.`data`, `w`.`plik` FROM `pacjent` p LEFT JOIN `zlecenie` z ON `z`.`idPacjenta` = `p`.`id` LEFT JOIN `wynik` w ON `w`.`idZlecenia` = `z`.`id`; 

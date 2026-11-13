@@ -1,0 +1,53 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: "Verdana", sans-serif;
+    background-color: #D4F1F4;
+    color: #05445E;
+}
+#stronaLogin{
+    width: 50em;
+    margin: auto;
+    padding: 20px;
+}
+footer{
+    text-align: right;
+}
+header{
+    margin: 40px;
+}
+#blokTabela{
+    margin: 40px;
+    padding: 20px;
+}
+#stronaLogin, header, #blokTabela{
+    background-color: #75E6DA;
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px lightblue;
+}
+h1, h2, form{
+    text-align: center;
+}
+form{
+    margin: 10px;
+}
+#zaloguj{
+    width: 14em;
+}
+table{
+    margin: auto;
+    border-collapse: collapse;
+}
+table, tr{
+    border: 1px solid #189AB4;
+}
+th, td{
+    padding: 10px;
+}
+a{
+    text-decoration: none;
+}
+tr:hover{
+    background-color: white;
+    opacity: 0.8;
+}

@@ -13,7 +13,7 @@
     <header>
         <form method="post">
             <label for="wydarzenieWejscie">Zapisz wydarzenie: </label>
-            <input type="text" name="wydarzenieWejscie">
+            <input type="text" id="wydarzenieWejscie" name="wydarzenieWejscie">
             <button type="submit" name="submit">OK</button>
         </form>
         <?php
