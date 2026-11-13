@@ -1,3 +1,10 @@
+<?php
+    session_start();
+    if(!$_SESSION['nazwaUzytkownika']){
+        header("Location: login.php");
+        exit;
+    }
+?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -12,11 +19,6 @@
         <p>
             <!-- skrypt 2 -->
             <?php
-                session_start();
-                if(!$_SESSION['nazwaUzytkownika']){
-                    header("Location: login.php");
-                    exit;
-                }
                 echo "Witaj, <strong>{$_SESSION['nazwaUzytkownika']}</strong>";
             ?>
         </p>
