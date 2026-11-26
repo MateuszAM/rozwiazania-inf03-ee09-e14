@@ -1,0 +1,46 @@
+*{
+    font-family: "Georgia";
+    text-align: center;
+}
+h1, h4{
+    margin-top: 0;
+}
+body{
+    padding: 0;
+    margin: 0;
+}
+header, footer{
+    background-color: #4BA3C7;
+    color: white;
+    height: 80px;
+    font-size: 120%;
+}
+main{
+    display: flex;
+    flex-direction: row;
+}
+#lewy, #prawy{
+    background-color: #efefef;
+    height: 400px;
+    flex-basis: 25%;
+}
+#srodkowy{
+    background-color: #90CAF9;
+    height: 400px;
+    flex-basis: 50%;
+}
+table{
+    margin-left: 10px;
+    width: 90%;
+    border: solid 1px #90CAF9;
+}
+td{
+    padding: 5px;
+    border: solid 1px #90CAF9;
+}
+tr:hover{
+    color: #90CAF9;
+}
+input{
+    margin: 15px auto;
+}
