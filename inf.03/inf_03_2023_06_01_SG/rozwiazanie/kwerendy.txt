@@ -1,0 +1,4 @@
+SELECT `nazwa` FROM `towary` WHERE `promocja` = True; 
+SELECT `cena` FROM `towary` WHERE `nazwa` = "Markery 4 szt."; 
+SELECT `d`.`id`, `d`.`nazwa`, COUNT(`t`.`id`) as 'liczba_towarow' FROM `dostawcy` d JOIN `towary` t ON `t`.`idDostawcy` = `d`.`id` GROUP BY `d`.`nazwa`;
+ALTER TABLE `dostawcy` ADD COLUMN `informacje` TEXT; 
