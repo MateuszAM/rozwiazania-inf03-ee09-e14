@@ -1,0 +1,4 @@
+SELECT `model`, `rozmiar_ramy`, `rozmiar_kol`, `kolor`, `cena` FROM `rowery` WHERE `typ` = 'górski' and `cena` <= 4500;
+SELECT `p`.`nazwa`, min(`r`.`cena`) AS 'najtańszy', AVG(`r`.`cena`) AS 'średnia cena', MAX(`r`.`cena`) AS 'najdroższy' FROM `producenci` p JOIN `rowery` r ON `p`.`id` = `r`.`producent_id` GROUP BY `p`.`nazwa`;
+SELECT `id`, `model`, `typ`, `rozmiar_kol` FROM `rowery` WHERE `model` like '%Carbon%' AND `rozmiar_ramy` = 'L';
+UPDATE `rowery` SET `cena`=`cena`*0.75 WHERE `typ` = 'gravel';

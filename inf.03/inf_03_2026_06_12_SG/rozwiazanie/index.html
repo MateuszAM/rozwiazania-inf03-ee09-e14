@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon rowerowy</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body onload="data()">
+    <header>
+        <img src="1.jpg" alt="rower">
+        <img src="2.jpg" alt="rower">
+        <img src="3.jpg" alt="rower">
+        <img src="4.jpg" alt="rower">
+        <img src="5.jpg" alt="rower">
+    </header>
+    <main>
+        <h1>Dobierz rozmiar ramy roweru do wzrostu</h1>
+        <form>
+            <h2>Wybierz rodzaj roweru</h2>
+            <input type="radio" name="rodzajRoweru" id="gorski" checked>
+            <label for="gorski" class="klasa_etykiety" title="górski z kołami 29">górski  z  kołami  29</label>
+            <input type="radio" name="rodzajRoweru" id="szosa">
+            <label for="szosa" class="klasa_etykiety" title="szosa">szosa</label>
+            <input type="radio" name="rodzajRoweru" id="trekking">
+            <label for="trekking" class="klasa_etykiety" title="trekking">trekking</label>
+            <h2>Podaj swój wzrost</h2>
+            <input type="range" id="wzrostLinia" min="100" max="220" value="150" onchange="doPola()">
+            <input type="number" value="150" id="wzrostCyfra"><br>
+            <button type="button" class="klasa_etykiety" onclick="sprawdz()">Sprawdź</button>
+        </form>
+        <p id="wynik"></p>
+    </main>
+    <aside>
+        <h1>Polecane firmy</h1>
+        <p class="logo1 prawa">cup</p>
+        <p class="logo2">glass</p>
+        <p class="logo1 srodek">spoon</p>
+        <p class="logo2 prawa">teaspoon</p>
+        <p class="logo1">fork</p>
+    </aside>
+    <div style="clear: both;"></div>
+    <footer id="stopka1">
+        <h4>Oferowane typy rowerów</h4>
+        <ul>
+            <li>górskie
+                <ul>
+                    <li>koła 29 cali</li>
+                    <li>koła 26 cali</li>
+                </ul>
+            </li>
+            <li>szosowe</li>
+            <li>miejskie</li>
+        </ul>
+    </footer>
+    <footer id="stopka2">
+        <h4>Informacje</h4>
+        <table>
+            <tbody>
+                <tr>
+                    <td>Autor:</td>
+                    <td><a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important;">MateuszAM</a></td>
+                </tr>
+                <tr>
+                    <td>Aktualna data:</td>
+                    <td><p id="data"></p></td>
+                </tr>
+            </tbody>
+        </table>
+    </footer>
+    <div style="clear: both;"></div>
+    <script>
+        function doPola(){
+            let wzrostLinia = document.getElementById('wzrostLinia').value;
+            let wzrostCyfra = document.getElementById('wzrostCyfra');
+            wzrostCyfra.value = wzrostLinia;
+        }
+        function sprawdz(){
+            let wzrostCyfra = document.getElementById('wzrostCyfra').value;
+            let rodzajRoweru = document.querySelector('input[name="rodzajRoweru"]:checked').id;
+            console.log(rodzajRoweru);
+            switch(rodzajRoweru){
+                case 'trekking':
+                    wspolczynik = 0.28;
+                    break;
+                case 'gorski':
+                    wspolczynik = 0.26
+                    break;
+                case 'szosa':
+                    wspolczynik = 0.3;
+                    break;
+            }
+            let rozmiar = Math.round(((wzrostCyfra * wspolczynik)/2.54));
+            document.getElementById('wynik').innerHTML = `Zalecany rozmiar ramy to: ${rozmiar} cali`;
+        }
+        function data(){
+            let teraz = new Date;
+            let dzien = teraz.getDate();
+            if (dzien < 10) dzien = '0' + dzien ;
+            let miesiac = teraz.getMonth();
+            miesiac += 1;
+            if (miesiac < 10) miesiac = '0' + miesiac;
+            let rok = teraz.getFullYear();
+            document.getElementById('data').innerHTML = `${dzien}.${miesiac}.${rok}`;
+        }
+    </script>
+</body>
+</html>
