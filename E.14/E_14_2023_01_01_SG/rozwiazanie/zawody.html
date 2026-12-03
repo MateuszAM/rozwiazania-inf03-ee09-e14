@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zawody wędkarskie</title>
+    <link rel="stylesheet" href="styl3.css">
+</head>
+<body>
+    <header>
+        <section id="naglowekLewy">
+            <h1>Zawody polskich wędkarzy</h1>
+        </section>
+        <section id="naglowekPrawy">
+            <img src="zawody.jpg" alt="wędkowanie">
+        </section>
+    </header>
+    <main>
+        <h3>Łowiska</h3>
+        <ul>
+            <li>Zalew Węgrowski</li>
+            <li>Zbiornik Bukówka</li>
+            <li>Jeziorko Bartbetowskie</li>
+            <li>Warta-Obrzycko</li>
+        </ul>
+        <h3>Dodaj zawody wędkarskie</h3>
+        <form action="zgloszenie.php" method="post">
+            <label for="lowisko">Łowisko: </label>
+            <input type="number" name="lowisko" id="lowisko"><br>
+            <label for="data">Data: </label>
+            <input type="date" name="data" id="data"><br>
+            <label for="sedzia">Sędzia: </label>
+            <input type="text" name="sedzia" id="sedzia"><br>
+            <button type="reset">CZYŚĆ</button>
+            <button type="submit">DODAJ</button>
+        </form>
+    </main>
+    <footer>
+        <section id="stopkaLewa">
+            <a href="kwerendy.txt">Pobierz</a>
+        </section>
+        <section id="stopkaPrawa">
+            <p>Stronę przygotował: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important; padding: 0 !important; background-color: unset; line-height: unset;">MateuszAM</a></p>
+        </section>
+    </footer>
+</body>
+</html>
