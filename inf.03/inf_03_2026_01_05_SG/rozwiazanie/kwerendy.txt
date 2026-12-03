@@ -1,0 +1,4 @@
+SELECT `id`, `imie`, `nazwisko` FROM `personel` WHERE `status` = 'policjant';
+SELECT `typ`, COUNT(*) FROM `pojazdy` GROUP BY `typ`;
+SELECT `id`, `nazwisko` FROM `personel` WHERE `id` NOT IN (SELECT `id_personel` FROM `rejestr`); 
+INSERT INTO rejestr(data, id_personel, id_pojazd) VALUES (CURDATE(), 1, 14);
