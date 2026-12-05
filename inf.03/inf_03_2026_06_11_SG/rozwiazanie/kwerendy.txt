@@ -1,0 +1,4 @@
+SELECT `nazwa`, `nazwaNaukowa`, `sredniaDlugoscZycia` FROM `gatunki` WHERE `rodzaj` = '2' ORDER BY `sredniaDlugoscZycia` DESC;
+SELECT `d`.`id`, `d`.`stanZdrowia`, `g`.`nazwa` FROM `drzewa` d JOIN `gatunki` g ON `d`.`gatunek_id`=`g`.`id` WHERE `d`.`dataPosadzenia` = '2008-06-06';
+SELECT `rodzaj`, count(*) as "ilość" FROM `gatunki` GROUP BY `rodzaj`;
+SELECT `g`.`nazwa`, `d`.`dataPosadzenia`, `d`.`stanZdrowia` FROM `gatunki` g JOIN `drzewa` d ON `d`.`gatunek_id` = `g`.`id` WHERE `d`.`lokalizacja_id` = "4" AND `g`.`nazwa` like "%a"; 

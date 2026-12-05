@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restauracja Marchewka</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <section id="naglowekLewy">
+            <h1>Restauracja Marchewka</h1>
+            <h3>Twoje wegetariańskie miejsce na mapie miasta</h3>
+        </section>
+        <section id="naglowekPrawy">
+            <img src="logo.png" alt="logo">
+        </section>
+    </header>
+    <main>
+        <section id="glownyLewy">
+            <h4>Twoje zamówienie</h4>
+            <ul></ul>
+            <button onclick="wyczysc()">Wyczyść</button>
+            <button onclick="zatwierdz()">Zatwierdź</button>
+        </section>
+        <section id="glownyPrawy">
+            <div class="blokPotrawy" onclick="potrawa('Naleśniki')">
+                <img src="nalesniki.webp" alt="Naleśniki">
+                <p>Naleśniki</p>
+            </div>
+            <div class="blokPotrawy" onclick="potrawa('Lasagne szpinakowa')">
+                <img src="lasagne.webp" alt="Lasagne szpinakowa">
+                <p>Lasagne szpinakowa</p>
+            </div>
+            <div class="blokPotrawy" onclick="potrawa('Pieczona marchewka')">
+                <img src="marchewka.webp" alt="Pieczona marchewka">
+                <p>Pieczona marchewka</p>
+            </div>
+            <div class="blokPotrawy" onclick="potrawa('Wege rosół')">
+                <img src="rosol.webp" alt="Wege rosół">
+                <p>Wege rosół</p>
+            </div>
+            <div class="blokPotrawy" onclick="potrawa('Tarta szparagowa')">
+                <img src="tarta.webp" alt="Tarta szparagowa">
+                <p>Tarta szparagowa</p>
+            </div>
+            <div class="blokPotrawy" onclick="potrawa('kompot')">
+                <img src="kompot.webp" alt="kompot">
+                <p>kompot</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Wykonał: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important;">MateuszAM</a></p>
+    </footer>
+    <script>
+        function potrawa(nazwaPotrawy){
+            let lista = document.getElementsByTagName('ul')[0];
+            let elementListy = document.createElement('li');
+            elementListy.textContent = nazwaPotrawy;
+            lista.appendChild(elementListy);
+        }
+        function wyczysc(){
+            let lista = document.getElementsByTagName('ul')[0];
+            lista.textContent = "";
+        }
+        function zatwierdz(){
+            let lista = document.getElementsByTagName('ul')[0];
+            lista.textContent = "";
+            alert("Zamówienie zostało przekazane do realizacji");
+        }
+    </script>
+</body>
+</html>

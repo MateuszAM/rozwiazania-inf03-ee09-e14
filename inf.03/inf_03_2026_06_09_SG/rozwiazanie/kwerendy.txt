@@ -1,0 +1,5 @@
+SELECT `imie`, `nazwisko` FROM `kelnerzy` ORDER BY `nazwisko` DESC;
+SELECT count(*) FROM `zamowienia` z JOIN `stoliki` s ON `z`.`idStolika` = `s`.`id` WHERE `s`.`id` = 3;
+SELECT p.nazwa FROM `potrawy` p JOIN `zamowieniapotrawy` zp ON `p`.`id` = `zp`.`idPotrawy` JOIN `zamowienia` z ON `z`.`id` = `zp`.`idZamowienia` WHERE DATE(`z`.`dataZlozenia`) = '2024-06-09'; 
+CREATE USER administrator@localhost IDENTIFIED BY 'boss123!';
+ALTER TABLE `potrawy` CHANGE `cena` `cena` DECIMAL(6,2) NOT NULL;

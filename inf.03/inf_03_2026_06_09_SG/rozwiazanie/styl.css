@@ -1,0 +1,64 @@
+header, main{
+    display: flex;
+    flex-direction: row;
+}
+*{
+    font-family: "Verdana";
+    border-radius: 5px;
+}
+body{
+    padding: 0;
+    margin: 0;
+    background-color: #D1E2C4;
+}
+#naglowekLewy{
+    flex-basis: 80%;
+    background-color: #778A35;
+    height: 200px;
+}
+#naglowekPrawy{
+    flex-basis: 20%;
+    background-color: #778A35;
+    height: 200px;
+}
+h1{
+    font-size: 50px;
+    padding-left: 200px;
+}
+h3{
+    font-size: 30px;
+    font-style: italic;
+    padding-left: 200px;
+}
+#glownyLewy{
+    background-color: #EBEBE8;
+    flex-basis: 25%;
+}
+#glownyPrawy{
+    flex-basis: 75%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.blokPotrawy{
+    background-color: #778A35;
+    text-align: center;
+    margin: 20px;
+}
+.blokPotrawy > img{
+    padding: 15px;
+    height: 150px;
+}
+.blokPotrawy:hover{
+    outline: 2px solid white;
+}
+footer{
+    background-color: #778A35;
+    margin-top: 10px;
+    padding: 10px;
+    text-align: right;
+}
+button{
+    background-color: #778A35;
+    margin: 5px;
+}
