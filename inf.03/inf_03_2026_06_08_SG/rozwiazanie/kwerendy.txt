@@ -1,0 +1,4 @@
+SELECT `tytul`, `gatunek` FROM `gry` WHERE YEAR(`data_wydania`) BETWEEN 2018 AND 2023 AND `gatunek` LIKE "%Niezależne%";
+SELECT `p`.`nazwa`, COUNT(`g`.`id_gry`) as "liczba_gier" FROM `producenci` p LEFT JOIN `gry` g ON `g`.`id_producenta` = `p`.`id_producenta` GROUP BY `p`.`nazwa`; 
+SELECT `g`.`id_gry`, `g`.`tytul`, `p`.`nazwa` AS "producent", `w`.`nazwa` AS "wydawca" FROM `producenci` p JOIN `gry` g ON `p`.`id_producenta` = `g`.`id_producenta` JOIN `wydawcy` w ON `w`.`id_wydawcy` = `g`.`id_wydawcy`;
+ALTER TABLE `gry` ADD COLUMN `ocena` INT NOT NULL DEFAULT 5;
