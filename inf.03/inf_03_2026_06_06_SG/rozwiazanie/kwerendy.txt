@@ -1,0 +1,4 @@
+SELECT `nazwa`, `ilosc` FROM `leki` WHERE `jednostka` = "szt.";
+SELECT `imie`, `nazwisko`, `rokUr` FROM `pacjenci` WHERE `rokUr` > 2000 and imie LIKE "%a%";
+SELECT `t`.`typ`, COUNT(`l`.`idLeki`) FROM `typy` t JOIN `leki` l ON `t`.`idTypy` = `l`.`idTypy` GROUP BY `t`.`idTypy`;
+CREATE USER "anna"@localhost IDENTIFIED BY "Lek@rz";

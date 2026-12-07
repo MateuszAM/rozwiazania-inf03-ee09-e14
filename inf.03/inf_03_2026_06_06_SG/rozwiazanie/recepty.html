@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konto pacjenta</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h2>Strefa pacjenta</h2>
+    </header>
+    <nav>
+        <a href="index.html">Strona główna</a>
+        <a href="recepty.html">Recepty</a>
+        <a href="skierowania.html">Skierowania</a>
+    </nav>
+    <main>
+        <section id="sekcjaLewa1">
+            <img src="pacjent.png" alt="dane pacjenta">
+            <h3>Dane pacjenta</h3>
+            <p>Agnieszka</p>
+            <p>Nowak</p>
+        </section>
+        <section id="sekcjaLewa2">
+            <img src="lekarz.png" alt="dane lekarza">
+            <h3>Dane lekarza</h3>
+            <p>lek. Marian Kowal</p>
+            <p>numer PWZ: 4387203</p>
+        </section>
+        <section id="sekcjaPrawa1">
+            <img src="recepta.png" alt="dane recept">
+            <h3>Dane recept</h3>
+        </section>
+        <section id="sekcjaPrawa2">
+            <script>
+                var pacjenci = {
+                    "id": "1",
+                    "imie": "Agnieszka",
+                    "nazwisko": "Nowak",
+                    "wystawca": "lek. Marian Kowal",
+                    "numer": "4387203",
+                    "recepty": [
+                        {"id": "0",  "data": "8.03.2025", "kod": "1220", "lek1": "Witamina C", "lek2": "Potas", "lek3": "Syrop prawoślazowy"},    
+                        {"id": "1",  "data": "23.04.2025", "kod": "4634", "lek1": "APAP", "lek2": "Witamina B", "lek3": ""},    
+                        {"id": "2",  "data": "13.05.2025", "kod": "2913", "lek1": "Melatonina", "lek2": "", "lek3": ""},    
+                        {"id": "3",  "data": "30.10.2025", "kod": "1105", "lek1": "Witamina C", "lek2": "Calcium", "lek3": "Sinupret"}
+                    ]
+                };
+                let sekcjaPrawa2 = document.getElementById("sekcjaPrawa2");
+                for(let i = 0; i < pacjenci["recepty"].length; i++){
+                    let blok = document.createElement("div");
+                    blok.classList.add("recepty");
+
+                    let paragraf = document.createElement("p");
+                    paragraf.innerText = "Data wystawienia: " + pacjenci["recepty"][i]["data"];
+
+                    let lista = document.createElement("ol");
+
+                    let listaElement1 = document.createElement("li");
+                    listaElement1.innerText = pacjenci["recepty"][i]["lek1"];
+                    lista.appendChild(listaElement1);
+
+                    if(pacjenci["recepty"][i]["lek2"]){
+                        let listaElement2 = document.createElement("li");
+                        listaElement2.innerText = pacjenci["recepty"][i]["lek2"];
+                        lista.appendChild(listaElement2);
+                    }
+
+                    if(pacjenci["recepty"][i]["lek3"]){
+                        let listaElement3 = document.createElement("li");
+                        listaElement3.innerText = pacjenci["recepty"][i]["lek3"];
+                        lista.appendChild(listaElement3);
+                    }
+
+                    let kod = document.createElement("h4");
+                    kod.innerText = pacjenci["recepty"][i]["kod"];
+
+                    blok.appendChild(paragraf);
+                    blok.appendChild(lista);
+                    blok.appendChild(kod);
+                    sekcjaPrawa2.appendChild(blok);
+
+                }
+            </script>
+        </section>
+    </main>
+    <footer>
+        <p>Autor: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important;">MateuszAM</a></p>
+    </footer>
+</body>
+</html>
