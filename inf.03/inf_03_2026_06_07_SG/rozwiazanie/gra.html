@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gra</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h1>Zagraj w kółko i krzyżyk</h1>
+    </header>
+    <main>
+        <section id="glownyLewy">
+            <h2>Gra kółko</h2>
+        </section>
+        <section id="glownySrodkowy">
+            <table>
+                <tbody>
+                    <tr>
+                        <td><img src="nic.png" alt="" id="pole1" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole2" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole3" onclick="gra(this)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="nic.png" alt="" id="pole4" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole5" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole6" onclick="gra(this)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="nic.png" alt="" id="pole7" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole8" onclick="gra(this)"></td>
+                        <td><img src="nic.png" alt="" id="pole9" onclick="gra(this)"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="glownyPrawy">
+            <h2>Gra krzyżyk</h2>
+        </section>
+    </main>
+    <footer>
+        <p><a href="https://pl.battleship-game.org/" target="_blank">Zagraj w statki</a></p>
+        <p>Grę opracował: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important;">MateuszAM</a></p>
+    </footer>
+    <script>
+        let gracz = "kolo"
+        function gra(img){
+            if(img.getAttribute("src") == "nic.png"){
+                switch(gracz){
+                    case "kolo":
+                        img.src = "o.png";
+                        gracz = "krzyrzyk";
+                        document.getElementById("glownyLewy").style.visibility = "hidden";
+                        document.getElementById("glownyPrawy").style.visibility = "unset";
+                        break;
+                    case "krzyrzyk":
+                        img.src = "x.png";
+                        gracz = "kolo";
+                        document.getElementById("glownyPrawy").style.visibility = "hidden";
+                        document.getElementById("glownyLewy").style.visibility = "unset";
+                        break;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
