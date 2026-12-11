@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotografia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Fotografia artystyczna</h1>
+    </header>
+    <section id="galeria">
+        <img src="1.jpg" alt="obrazy do sprzedaży" title="1.jpg">
+        <img src="2.jpg" alt="obrazy do sprzedaży" title="2.jpg">
+        <img src="3.jpg" alt="obrazy do sprzedaży" title="3.jpg">
+        <img src="4.jpg" alt="obrazy do sprzedaży" title="4.jpg">
+        <img src="5.jpg" alt="obrazy do sprzedaży" title="5.jpg">
+        <img src="6.jpg" alt="obrazy do sprzedaży" title="6.jpg">
+        <img src="7.jpg" alt="obrazy do sprzedaży" title="7.jpg">
+        <img src="8.jpg" alt="obrazy do sprzedaży" title="8.jpg">
+        <img src="9.jpg" alt="obrazy do sprzedaży" title="9.jpg">
+        <img src="10.jpg" alt="obrazy do sprzedaży" title="10.jpg">
+    </section>
+    <main>
+        <section id="blokLewy">
+            <h3>Zamówienie</h3>
+            <form>
+                <label for="plikGraficzny">Wybierz obraz: </label>
+                <input type="file" id="plikGraficzny" accept="image/jpeg"><br>
+                <label for="kopie">Liczba Kopii: </label>
+                <input type="number" id="kopie"><br>
+                <input type="radio" name="typPapieru" id="blyszczacy" checked>
+                <label for="blyszczacy">Papier błyszczący</label><br>
+                <input type="radio" name="typPapieru" id="matowy">
+                <label for="matowy">Papier matowy</label><br>
+                <button type="button" onclick="zamowienie()">Dodaj do koszyka</button>
+            </form>
+        </section>
+        <nav>
+            <ul>
+                <li><a href="regulamin.html">Regulamin</a></li>
+                <li><a href="uslugi.html">Usługi</a></li>
+                <li><a href="https://pixabay.com">Zdjęcia</a></li>
+            </ul>
+        </nav>
+        <section id="blokPrawy">
+            <h3>Koszyk</h3>
+            <div id="zamowienia"></div>
+        </section>
+    </main>
+    <footer>
+        <p>Autor strony: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important; padding: 0 !important;">Mateusz AM</a></p>
+        <script>
+            function zamowienie(){
+                let plik = document.getElementById('plikGraficzny').files;
+                let kopie = document.getElementById('kopie').value;
+                let zamowienia = document.getElementById('zamowienia');
+                let cena = 0;
+                if(document.getElementById('blyszczacy').checked){
+                    cena = kopie * 1.5;
+                }else if(document.getElementById('matowy').checked){
+                    cena = kopie * 2;
+                }
+                let img = document.createElement("img");
+                img.src = plik[0]['name'];
+
+                let p0 = document.createElement('p');
+                p0.innerText = `Liczba kopii: ${kopie}`;
+                
+                let p1 = document.createElement('p');
+                p1.innerText = `Cena: ${cena}`;
+
+                zamowienia.appendChild(img);
+                zamowienia.appendChild(p0);
+                zamowienia.appendChild(p1);
+            }
+        </script>
+    </footer>
+</body>
+</html>
