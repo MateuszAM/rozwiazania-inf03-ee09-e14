@@ -25,7 +25,7 @@ header, footer{
 nav{
     width: 50%;
     height: 50px;
-    float: left;
+    float: right;
 }
 #blokPrawy{
     float: right;
