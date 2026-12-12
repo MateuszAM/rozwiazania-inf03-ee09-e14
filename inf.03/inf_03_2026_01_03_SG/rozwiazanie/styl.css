@@ -1,0 +1,48 @@
+*{
+    font-family: "Garamond", serif;
+}
+body{
+    margin: 0;
+    padding: 0;
+}
+header, footer{
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    letter-spacing: 3px;
+}
+main{
+    display: flex;
+    flex-direction: row;
+}
+nav, aside, section{
+    height: 500px;
+}
+nav, aside{
+    background-color: dodgerblue;
+    flex-basis: 35%;
+}
+section{
+    background-color: skyblue;
+    flex-basis: 30%;
+    text-align: center;
+}
+input, button{
+    margin: 10px;
+}
+h3{
+    text-align: center;
+}
+h3::first-letter{
+    font-size: 200%;
+}
+p{
+    font-size: 150%;
+}
+.obrazM{
+    box-shadow: 5px 5px 10px dimgray;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+}

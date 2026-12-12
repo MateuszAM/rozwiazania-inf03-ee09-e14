@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pola figur</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h2>Pola figur płaskich</h2>
+    </header>
+    <main>
+        <nav>
+            <h3>MENU</h3>
+            <ul>
+                <li><a href="index.html">Prostokąt i trójkąt</a></li>
+                <li><a href="kolo.html">Okrąg i koło</a></li>
+            </ul>
+        </nav>
+        <section>
+            <img src="1d.bmp" alt="Figura" id="figruaDuze"><br>
+            <img src="1m.bmp" alt="Wybierz trójkąt" onclick="zmianaObrazu('trojkąt')" class="obrazM">
+            <img src="2m.bmp" alt="Wybierz prostokąt" onclick="zmianaObrazu('prostokat')" class="obrazM">
+        </section>
+        <aside>
+            <h3>Pole prostokąta / pole trójkąta</h3>
+            <form>
+                <label for="a">Bok prostokąta / podstawa trójkąta:</label><br>
+                <input type="number" id="a"><br>
+                <label for="h">Drugi bok prostokąta / wysokość trójkąta:</label><br>
+                <input type="number" id="h"><br>
+                <button type="button" onclick="kalkulator()">Oblicz</button>
+            </form>
+            <p id="wynik"></p>
+        </aside>
+    </main>
+    <footer>
+        <p>Autor: <a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important;">MateuszAM</a></p>
+    </footer>
+    <script>
+        let jakaFigura = "trojkąt";
+        function zmianaObrazu(Figura){
+            let figruaDuze = document.getElementById('figruaDuze');
+            switch(Figura){
+                case 'trojkąt':
+                    figruaDuze.src = "1d.bmp";
+                    jakaFigura = "trojkąt";
+                    break;
+                case 'prostokat':
+                    figruaDuze.src = "2d.bmp";
+                    jakaFigura = "prostokat";
+                    break;
+            }
+        }
+        function kalkulator(){
+            let a = document.getElementById("a").value;
+            let h = document.getElementById("h").value;
+            let wynik = document.getElementById("wynik");
+            switch(jakaFigura){
+                case 'trojkąt':
+                    wynik.innerHTML = (a*h)/2;
+                    break;
+                case 'prostokat':
+                    wynik.innerHTML = a*h;
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
