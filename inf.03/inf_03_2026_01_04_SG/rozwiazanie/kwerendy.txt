@@ -1,0 +1,5 @@
+SELECT `id`, `imie`, `nazwisko` FROM `maturzysta` WHERE `szkola` = 'T3' ORDER BY `nazwisko` ASC;
+SELECT DISTINCT `przedmiot` FROM `arkusz`;
+SELECT min(`rok`), max(`rok`) FROM `arkusz`;
+SELECT `maturzysta_id`, AVG(`punkty`) AS 'Wynik' FROM `wynik` GROUP BY `maturzysta_id` ORDER BY `Wynik` DESC LIMIT 1;
+SELECT `rok`, `sesja`, `przedmiot`, `punkty` FROM `arkusz` a JOIN `wynik` w ON `a`.`symbol` = `w`.`symbol` WHERE `maturzysta_id` = 31;
