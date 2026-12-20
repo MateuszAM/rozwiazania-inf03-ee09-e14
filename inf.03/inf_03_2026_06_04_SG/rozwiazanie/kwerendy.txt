@@ -1,0 +1,4 @@
+SELECT `imie`, `nazwisko` FROM `rezerwacje` WHERE `wyzywienie` = 3;
+SELECT count(*) FROM `rezerwacje` WHERE `wylot` = "Warszawa" AND `Wycieczki_id` = 2;
+SELECT `miejsce`, `imie`, `nazwisko` FROM `rezerwacje` JOIN `wycieczki` ON `rezerwacje`.`Wycieczki_id`=`wycieczki`.`id`; 
+SELECT `miejsce`, sum(`osob`) FROM `rezerwacje` JOIN `wycieczki` ON `rezerwacje`.`Wycieczki_id`=`wycieczki`.`id` GROUP BY `miejsce`; 
