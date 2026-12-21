@@ -1,0 +1,4 @@
+SELECT `idObiekt`, `plik`, `nazwa` FROM `obiekty` WHERE `panstwo` = 'Islandia';
+SELECT `plik`, `nazwa`, `nazwaCechy`, `wartoscCechy`, `opis`, `rodzaj` FROM `obiekty` JOIN `rodzaje` ON `rodzaje`.`idRodzaj`=`obiekty`.`idRodzaj` WHERE `idObiekt` = 46; 
+SELECT `nazwa` FROM `obiekty` WHERE `panstwo` = 'islandia' AND `idRodzaj` = 10; 
+SELECT `rodzaj`, COUNT(`obiekty`.`idRodzaj`) AS 'Liczba obiektów' FROM `obiekty` JOIN `rodzaje` ON `rodzaje`.`idRodzaj`=`obiekty`.`idRodzaj` GROUP BY `rodzaj`; 
