@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotel</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h1>Sklep meblowy</h1>
+        <hr>
+    </header>
+    <main>
+        <section>
+            <img src="fotel1.png" alt="fotel" id="fotelObrazGlowny" class="obraz" onclick="fotelOkno(this)"><br>
+            <img src="fotel1.png" alt="miniatura" class="miniatury" onclick="zmianaFotela(1)"
+            ><img src="fotel2.png" alt="miniatura" class="miniatury" onclick="zmianaFotela(2)">
+            <img src="fotel3.png" alt="miniatura" class="miniatury" onclick="zmianaFotela(3)">
+            <div class="okno">
+                <span class="zamknij" onclick="zamknij()">&times;</span>
+                <img src="" alt="" class="obrazOkno" id="fotelObrazOkno">
+            </div>
+        </section>
+        <article>
+            <h2>Żółty Fotel</h2>
+            <p>Nasz żółty fotel może być przygotowany w trzech wariantach, które można przeglądać na grafikach. Jest wygodny i elegancki. Wariant 1 polecamy do wnętrz klasycznych. Wariant 3 jest utrzymany w stylu glamour, a guzik na środku oparcia jest wykonany z kryształka. Wygodne podłokietniki sprawiają, że w tym fotelu naprawdę się odpoczywa. Wykonany z elastycznej pianki - materiału, który wyróżnia się plastycznością oraz sprężystością, zapewniając komfort siedzenia.</p>
+            <p>Zorganizujemy dla Ciebie bezpłatną dostawę oraz wniesiemy towar.</p>
+            <strong>Wybierz wariant fotela</strong>
+            <select>
+                <option>wariant 1</option>
+                <option>wariant 2</option>
+                <option>wariant 3</option>
+            </select>
+            <p><button>KUP TERAZ</button></p>
+            <a href="sklep.html">Do strony głównej</a>
+        </article>
+    </main>
+    <footer>
+        <hr>
+        <p>Autor: <em><a href="https://github.com/MateuszAM" target="_blank" style="font-size: unset; color: unset; margin: unset;text-decoration: none !important; display: inline; background-color: unset;">MateuszAM</a></em></p>
+    </footer>
+    <script>
+        function zmianaFotela(fotel){
+            let fotelObraz = document.getElementById('fotelObrazGlowny');
+            switch(fotel){
+                case 1:
+                    fotelObraz.src = "fotel1.png";
+                    break;
+                case 2:
+                    fotelObraz.src = "fotel2.png";
+                    break;
+                case 3:
+                    fotelObraz.src = "fotel3.png";
+                    break;
+            }
+        }
+        function fotelOkno(obraz){
+            let fotelObrazOkno = document.getElementById('fotelObrazOkno');
+            fotelObrazOkno.src = obraz.getAttribute('src');
+            document.getElementsByClassName('okno')[0].style.display = 'block';
+        }
+        function zamknij(){
+            document.getElementsByClassName('okno')[0].style.display = 'none';
+        }
+    </script>
+</body>
+</html>
