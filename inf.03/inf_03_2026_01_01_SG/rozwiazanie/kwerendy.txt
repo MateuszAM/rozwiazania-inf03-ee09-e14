@@ -1,0 +1,4 @@
+SELECT `marka`, `model`, `cena` FROM `pojazdy` WHERE `marka` = "BM" ORDER BY `cena` DESC LIMIT 15; 
+SELECT avg(`cena`) AS "Średnia cena", MAX(`cena`) AS "Maksymalna cena" FROM `pojazdy` WHERE `model` = "meta"; 
+SELECT `marka`, `model`, `cena`, `nazwa`, `doplata` FROM `pojazdy` INNER JOIN `kolory` ON `kolory`.`id` = `pojazdy`.`kolor` WHERE `model` = "alfa"; 
+SELECT `marka`, `model`, `cena` FROM `pojazdy` ORDER BY RAND() LIMIT 2; 
