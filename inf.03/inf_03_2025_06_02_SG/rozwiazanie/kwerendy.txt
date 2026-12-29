@@ -1,0 +1,4 @@
+SELECT `priorytet` FROM `notatki` WHERE `Osoby_id` = 3 ORDER BY `priorytet` asc LIMIT 1;
+SELECT `nazwa`, `priorytet` FROM `notatki` WHERE `nazwa` LIKE "%na%";
+SELECT `imie`, `nazwa` FROM `osoby` JOIN `notatki` ON `osoby`.`id` = `notatki`.`Osoby_id` WHERE `priorytet` = 5;
+SELECT `imie`, count(`notatki`.`id`) FROM `osoby` JOIN `notatki` ON `osoby`.`id` = `notatki`.`Osoby_id` GROUP BY `imie`; 
