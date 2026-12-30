@@ -1,0 +1,4 @@
+SELECT ROUND(AVG(`temperatura`), 2) FROM `pomiary` WHERE `id_miesiac` = 7;
+INSERT INTO `miejscowosc`(`nazwa`, `kraj`) VALUES ('Kijów','Ukraina');
+SELECT `nazwa`, `kraj`, `temperatura` FROM `pomiary` JOIN `miejscowosc` ON `miejscowosc`.`id`=`pomiary`.`id_miejscowosc` WHERE `id_miesiac` = 7; 
+SELECT `nazwa`, AVG(`temperatura`) FROM `miesiace` JOIN `pomiary` ON `miesiace`.`id`=`pomiary`.`id_miesiac` GROUP BY `nazwa`;
